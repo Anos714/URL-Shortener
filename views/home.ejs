@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-family: poppins, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        height: 100%;
+        background-color: rgb(152, 236, 236);
+      }
+
+      form {
+        display: flex;
+      }
+
+      #url {
+        height: 45px;
+        width: 300px;
+        outline: none;
+        padding: 0 1rem;
+        border: none;
+        border-radius: 5px 0 0 5px;
+      }
+
+      #btn {
+        height: 45px;
+        border: none;
+        padding: 0 1rem;
+        background-color: orange;
+        border-radius: 0 5px 5px 0;
+      }
+
+      table,
+      th,
+      td {
+        border: 1px solid #000;
+        border-collapse: collapse;
+        text-align: center;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>URL Shortener</h1>
+    <% if (locals.id) { %>
+    <p>
+      URL Generated :
+      <a target="_blank" href="http://localhost:3002/url/<%= id %>"
+        >http://localhost:3002/url/<%= id %></a
+      >
+    </p>
+    <% }%>
+
+    <form action="/url" method="POST">
+      <input type="text" name="url" id="url" placeholder="Enter Your URL" />
+      <input type="submit" value="Generate" id="btn" />
+    </form>
+
+    <div>
+      <% if (locals.urls) { %>
+      <table>
+        <thead>
+          <th>Serial NO</th>
+          <th>shortID</th>
+          <th>RedirectURL</th>
+          <th>Clicks</th>
+        </thead>
+        <tbody>
+          <% urls.forEach((url,index) => { %>
+          <tr>
+            <td><%= index+1 %></td>
+            <td><%= url.shortId %></td>
+            <td><%= url.redirectURL %></td>
+            <td><%= url.visitHistory.length %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+    </div>
+  </body>
+</html>
